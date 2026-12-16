@@ -27,9 +27,9 @@ export function middleware(request: NextRequest) {
   const cspDirectives = [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https://maps.gstatic.com https://maps.googleapis.com",
-    "font-src 'self'",
+    "font-src 'self' https://fonts.gstatic.com",
     `connect-src ${connectSrc}`,
     "frame-src https://maps.google.com https://www.google.com",
     "frame-ancestors 'none'",

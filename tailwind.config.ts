@@ -59,9 +59,9 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-crimson-pro)", "Georgia", "serif"],
         headline: ["var(--font-crimson-pro)", "Georgia", "serif"],
-        title: ["var(--font-lato)", "system-ui", "sans-serif"],
-        body: ["var(--font-lato)", "system-ui", "sans-serif"],
-        label: ["var(--font-lato)", "system-ui", "sans-serif"],
+        title: ["var(--font-lato)", "Arial", "sans-serif"],
+        body: ["var(--font-lato)", "Arial", "sans-serif"],
+        label: ["var(--font-lato)", "Arial", "sans-serif"],
         mono: ["var(--font-spline-sans-mono)", "monospace"],
       },
       fontSize: {

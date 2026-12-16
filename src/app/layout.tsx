@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Crimson_Pro, Lato, Spline_Sans_Mono } from "next/font/google";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
@@ -13,28 +12,6 @@ import {
 } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-data";
 import "./globals.css";
-
-const crimsonPro = Crimson_Pro({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-crimson-pro",
-});
-
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-  variable: "--font-lato",
-});
-
-const splineSansMono = Spline_Sans_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
-  display: "swap",
-  variable: "--font-spline-sans-mono",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -73,10 +50,7 @@ export default async function RootLayout({
   ];
 
   return (
-    <html
-      lang="en"
-      className={`${crimsonPro.variable} ${lato.variable} ${splineSansMono.variable} scroll-smooth`}
-    >
+    <html lang="en" className="scroll-smooth">
       <body className="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
         <a
           href="#main-content"
