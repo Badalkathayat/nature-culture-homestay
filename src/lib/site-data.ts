@@ -8,7 +8,7 @@ export interface HeroSlide {
 }
 
 export interface RoomItem {
-  id: "regular" | "deluxe";
+  id: "deluxe" | "premium";
   name: string;
   optionValue: string;
   pricePerDay: number;
@@ -34,6 +34,7 @@ export interface DestinationItem {
   name: string;
   subtitle: string;
   description: string;
+  distanceLabel?: string;
   image: string;
   imageAlt: string;
 }
@@ -97,6 +98,16 @@ export const SITE_CONFIG = {
     googleReviewsUrl: "https://maps.app.goo.gl/yJQGDSEzPtRaPGHJ6",
     googleMapsEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d56089.50984461698!2d80.1897016!3d29.5904795!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a12584d8842fc7%3A0x1d189d6b28232b55!2sNature%20and%20culture!5e1!3m2!1sen!2sin!4v1797075496690!5m2!1sen!2sin",
+    airportDistance: {
+      heading: "Distance from Naini Saini Airport",
+      startingPoint: "Naini Saini Airport, Pithoragarh",
+      destination: "Nature and Culture Homestay, Madkharayat, Pithoragarh",
+      distance: "6.2 km",
+      travelTime: "17 minutes by car",
+      route: "Via Mad, Siloli",
+      description:
+        "Nature and Culture Homestay is conveniently located approximately 6.2 km from Naini Saini Airport, Pithoragarh, with an estimated driving time of around 17 minutes.",
+    },
   },
   contact: {
     person: "Bhuwan Bhatt",
@@ -112,8 +123,8 @@ export const SITE_CONFIG = {
     emailHref: "mailto:Natureandculture315@gmail.com",
   },
   timings: {
-    checkIn: "After 10:00 AM",
-    checkOut: "Before 12:00 PM",
+    checkIn: "12:00 PM",
+    checkOut: "11:00 AM",
   },
   developerCredit: {
     prefix: "Website by ",
@@ -122,6 +133,26 @@ export const SITE_CONFIG = {
     enquiryLabel: "Website Enquiry / Get in Touch",
     enquiryUrl: "https://tally.so/r/RWKW0p",
   },
+  social: [
+    {
+      id: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/natureandculture_homestay",
+      ariaLabel: "Follow Nature and Culture Homestay on Instagram",
+    },
+    {
+      id: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/bhuwan.bhatt.792",
+      ariaLabel: "Visit Bhuwan Bhatt on Facebook",
+    },
+    {
+      id: "youtube",
+      label: "YouTube",
+      href: "https://youtube.com/@himalayanhashtags",
+      ariaLabel: "Watch Nature and Culture Homestay on YouTube",
+    },
+  ] as const,
 } as const;
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -177,6 +208,14 @@ export const CONFIRMED_FACILITIES = [
   { id: "wifi", label: "Wi-Fi", shortLabel: "Wi-Fi" },
   { id: "tv", label: "Television", shortLabel: "Television" },
   { id: "geyser", label: "Geyser", shortLabel: "Geyser" },
+  {
+    id: "tea-coffee-maker",
+    label: "Indoor Tea/Coffee Maker",
+    shortLabel: "Tea/Coffee Maker",
+  },
+  { id: "tea-sachets", label: "Tea Sachets", shortLabel: "Tea Sachets" },
+  { id: "coffee-sachets", label: "Coffee Sachets", shortLabel: "Coffee Sachets" },
+  { id: "sugar-sachets", label: "Sugar Sachets", shortLabel: "Sugar Sachets" },
   { id: "parking", label: "Parking", shortLabel: "Parking" },
   {
     id: "bathroom",
@@ -187,31 +226,51 @@ export const CONFIRMED_FACILITIES = [
 
 export const ROOMS: RoomItem[] = [
   {
-    id: "regular",
-    name: "Regular Room",
-    optionValue: "Regular Room",
-    pricePerDay: 1500,
-    formattedPrice: "₹1,500 / day",
-    description:
-      "Warm, well-kept mountain room offering quiet rest with Wi-Fi, television, geyser, parking access, and an attached bathroom.",
-    note: "Room capacity, bed configuration & room count: confirmed on enquiry.",
-    image: "/images/room-regular-actual.webp",
-    imageAlt: "Regular Room at Nature and Culture Homestay in Pithoragarh",
-    facilities: ["Wi-Fi", "TV", "Geyser", "Parking", "Attached Bathroom"],
-  },
-  {
     id: "deluxe",
     name: "Deluxe Room",
     optionValue: "Deluxe Room",
     pricePerDay: 2000,
     formattedPrice: "₹2,000 / day",
     description:
-      "Upgraded homestay accommodation featuring natural Kumaoni wood accents, Wi-Fi, television, geyser, parking access, and an attached bathroom.",
+      "Warm, well-kept mountain room offering quiet rest with Wi-Fi, television, geyser, indoor tea/coffee maker with sachets, parking access, and an attached bathroom.",
+    note: "Room capacity, bed configuration & room count: confirmed on enquiry.",
+    image: "/images/room-regular-actual.webp",
+    imageAlt: "Deluxe Room at Nature and Culture Homestay in Pithoragarh",
+    facilities: [
+      "Wi-Fi",
+      "TV",
+      "Geyser",
+      "Indoor Tea/Coffee Maker",
+      "Tea Sachets",
+      "Coffee Sachets",
+      "Sugar Sachets",
+      "Parking",
+      "Attached Bathroom",
+    ],
+  },
+  {
+    id: "premium",
+    name: "Premium Room",
+    optionValue: "Premium Room",
+    pricePerDay: 3000,
+    formattedPrice: "₹3,000 / day",
+    description:
+      "Upgraded homestay accommodation featuring natural Kumaoni wood accents, Wi-Fi, television, geyser, indoor tea/coffee maker with sachets, parking access, and an attached bathroom.",
     note: "Room capacity, bed configuration & room count: confirmed on enquiry.",
     image: "/images/room-deluxe-actual.webp",
     imageAlt:
-      "Deluxe Room at Nature and Culture Homestay with wooden wall paneling",
-    facilities: ["Wi-Fi", "TV", "Geyser", "Parking", "Attached Bathroom"],
+      "Premium Room at Nature and Culture Homestay with wooden wall paneling",
+    facilities: [
+      "Wi-Fi",
+      "TV",
+      "Geyser",
+      "Indoor Tea/Coffee Maker",
+      "Tea Sachets",
+      "Coffee Sachets",
+      "Sugar Sachets",
+      "Parking",
+      "Attached Bathroom",
+    ],
   },
 ];
 
@@ -229,7 +288,7 @@ export const WHY_CHOOSE_US = [
     icon: "bed",
     title: "Comfortable Rooms",
     description:
-      "Choice of Regular and Deluxe rooms, each with an attached bathroom for your privacy.",
+      "Choice of Deluxe and Premium rooms, each with an attached bathroom for your privacy.",
     mobileShort: "Comfortable rooms with attached bathrooms",
   },
   {
@@ -245,7 +304,7 @@ export const WHY_CHOOSE_US = [
     icon: "amenities",
     title: "Essential Modern Amenities",
     description:
-      "Wi-Fi, television, hot-water geyser, and dedicated on-site parking.",
+      "Wi-Fi, television, hot-water geyser, indoor tea/coffee maker with tea, coffee, and sugar sachets, and dedicated on-site parking.",
     mobileShort: "Essential modern amenities & easy attraction access",
   },
   {
@@ -309,7 +368,8 @@ export const DESTINATIONS: DestinationItem[] = [
     name: "Asurchula Trek",
     subtitle: "Mountain Trail & Shrine",
     description:
-      "A scenic Himalayan ridge trek loved for its peaceful forest paths and sweeping valley views.",
+      "A scenic Himalayan ridge trek loved for its peaceful forest paths and sweeping valley views, which is a moderate-level difficulty trek of 3 kilometres / one hour and starts from Nature and Culture Homestay.",
+    distanceLabel: "3 km from the homestay",
     image: "/images/explore-asurchula-trek-ridge.webp",
     imageAlt: "Asurchula Trek ridge trail and shrine overlooking clouds and Pithoragarh valley",
   },
@@ -319,6 +379,7 @@ export const DESTINATIONS: DestinationItem[] = [
     subtitle: "Sacred Temple",
     description:
       "Discover the spiritual charm of Chandika Dhura Mandir, a revered temple nestled in the hills of Pithoragarh, Uttarakhand.",
+    distanceLabel: "5.1 km from the homestay",
     image: "/images/explore-chandika-dhura-mandir.webp",
     imageAlt: "Chandika Dhura Mandir nestled in the hills of Pithoragarh, Uttarakhand",
   },
@@ -328,8 +389,19 @@ export const DESTINATIONS: DestinationItem[] = [
     subtitle: "Panoramic Viewpoint",
     description:
       "A breezy ridge overlooking the Pithoragarh bowl, popular for golden-hour walks and Himalayan vistas.",
+    distanceLabel: "7 km from the homestay",
     image: "/images/explore-chandak-viewpoint.webp",
     imageAlt: "Chandak mountain viewpoint above the clouds at sunset in Pithoragarh",
+  },
+  {
+    id: "manmahesh-swami-mandir",
+    name: "Manmahesh Swami Mandir",
+    subtitle: "Sacred Shiva Temple · Majirkanda",
+    description:
+      "Located in Majirkanda, this temple is dedicated to Lord Shiva. From here, visitors can enjoy breathtaking views of the Himalayas along with the beautiful landscapes of neighbouring Nepal.",
+    distanceLabel: "24 km from the homestay",
+    image: "/images/explore-manmahesh-swami-mandir.webp",
+    imageAlt: "Manmahesh Swami Mandir dedicated to Lord Shiva in Majirkanda against Himalayan hills",
   },
 ];
 
@@ -369,22 +441,22 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "gal-room-regular",
     category: "rooms",
     src: "/images/room-regular-actual.webp",
-    alt: "Regular Room with double bed, timber ceiling, and marble flooring at Nature and Culture Homestay",
-    caption: "Regular Room",
+    alt: "Deluxe Room with double bed, timber ceiling, and marble flooring at Nature and Culture Homestay",
+    caption: "Deluxe Room",
   },
   {
     id: "gal-room-deluxe",
     category: "rooms",
     src: "/images/gallery-deluxe-room.webp",
-    alt: "Deluxe wood-paneled bedroom with double bed and backlit ceiling at Nature and Culture Homestay",
-    caption: "Deluxe Room",
+    alt: "Premium wood-paneled bedroom with double bed and backlit ceiling at Nature and Culture Homestay",
+    caption: "Premium Room",
   },
   {
     id: "gal-room-deluxe-views",
     category: "rooms",
     src: "/images/gallery-deluxe-room-views.webp",
-    alt: "Interior views of the wood-paneled Deluxe Room showing double bed, blue curtains, and ceiling lighting",
-    caption: "Wood-paneled Deluxe Room views",
+    alt: "Interior views of the wood-paneled Premium Room showing double bed, blue curtains, and ceiling lighting",
+    caption: "Wood-paneled Premium Room views",
     objectFit: "contain",
   },
   {
@@ -433,22 +505,22 @@ export const FAQS: FaqItem[] = [
   {
     question: "What types of rooms are available?",
     answer:
-      "Two room categories are available: Regular Room and Deluxe Room. Each room includes an attached bathroom. Specific bed configurations, occupancy limits, and room availability are confirmed upon enquiry.",
+      "Two room categories are available: Deluxe Room and Premium Room. Each room includes an attached bathroom. Specific bed configurations, occupancy limits, and room availability are confirmed upon enquiry.",
   },
   {
     question: "What are the room prices?",
     answer:
-      "The Regular Room is priced at ₹1,500 per day and the Deluxe Room is priced at ₹2,000 per day.",
+      "The Deluxe Room is priced at ₹2,000 per day and the Premium Room is priced at ₹3,000 per day.",
   },
   {
     question: "What facilities are available?",
     answer:
-      "Confirmed facilities at the homestay include Wi-Fi, television, geyser for hot water, on-site parking, and attached bathrooms in all rooms.",
+      "Confirmed facilities at the homestay include Wi-Fi, television, geyser for hot water, indoor tea/coffee maker with tea sachets, coffee sachets, and sugar sachets, on-site parking, and attached bathrooms in all rooms.",
   },
   {
     question: "What are the check-in and check-out timings?",
     answer:
-      "Check-in is after 10:00 AM and check-out is before 12:00 PM.",
+      "Check-in is 12:00 PM and check-out is 11:00 AM.",
   },
   {
     question: "How can guests enquire about availability or contact the host?",

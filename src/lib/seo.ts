@@ -82,14 +82,14 @@ export function buildLodgingBusinessJsonLd() {
     "@id": `${siteUrl}/#lodging`,
     name: SITE_CONFIG.businessName,
     description:
-      "A peaceful Himalayan homestay in Madkharayat, Pithoragarh, Uttarakhand offering authentic Kumaoni hospitality, Regular and Deluxe rooms with attached bathrooms, and proximity to local attractions.",
+      "A peaceful Himalayan homestay in Madkharayat, Pithoragarh, Uttarakhand offering authentic Kumaoni hospitality, Deluxe and Premium rooms with attached bathrooms, and proximity to local attractions.",
     slogan: SITE_CONFIG.tagline,
     url: siteUrl,
     telephone: SITE_CONFIG.contact.phonePrimary,
     email: SITE_CONFIG.contact.email,
-    priceRange: "₹1,500 - ₹2,000",
-    checkinTime: "10:00",
-    checkoutTime: "12:00",
+    priceRange: "₹2,000 - ₹3,000",
+    checkinTime: "12:00",
+    checkoutTime: "11:00",
     logo: `${siteUrl}${SITE_CONFIG.logo.src}`,
     image: GALLERY_ITEMS.map((item) => `${siteUrl}${item.src}`),
     founder: {
@@ -110,11 +110,22 @@ export function buildLodgingBusinessJsonLd() {
       longitude: SITE_CONFIG.location.longitude,
     },
     hasMap: SITE_CONFIG.location.googleMapsUrl,
-    sameAs: [SITE_CONFIG.location.googleReviewsUrl],
+    sameAs: [
+      SITE_CONFIG.location.googleReviewsUrl,
+      ...SITE_CONFIG.social.map((item) => item.href),
+    ],
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Wi-Fi", value: true },
       { "@type": "LocationFeatureSpecification", name: "Television", value: true },
       { "@type": "LocationFeatureSpecification", name: "Geyser", value: true },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Indoor Tea/Coffee Maker",
+        value: true,
+      },
+      { "@type": "LocationFeatureSpecification", name: "Tea Sachets", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Coffee Sachets", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Sugar Sachets", value: true },
       { "@type": "LocationFeatureSpecification", name: "Parking", value: true },
       {
         "@type": "LocationFeatureSpecification",

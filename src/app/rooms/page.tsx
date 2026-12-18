@@ -9,9 +9,9 @@ import {
   buildWebPageJsonLd,
 } from "@/lib/seo";
 
-const PAGE_TITLE = "Rooms & Pricing | Regular & Deluxe Rooms";
+const PAGE_TITLE = "Rooms & Pricing | Deluxe & Premium Rooms";
 const PAGE_DESCRIPTION =
-  "Explore Regular Rooms (₹1,500/day) and Deluxe Rooms (₹2,000/day) at Nature and Culture Homestay in Madkharayat, Pithoragarh with Wi-Fi, TV, geyser, parking, and attached bathrooms.";
+  "Explore Deluxe Rooms (₹2,000/day) and Premium Rooms (₹3,000/day) at Nature and Culture Homestay in Madkharayat, Pithoragarh with Wi-Fi, TV, geyser, indoor tea/coffee maker, parking, and attached bathrooms.";
 
 export const metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -45,7 +45,7 @@ export default function RoomsPage() {
       <PageHeader
         eyebrow="Accommodation in Pithoragarh"
         title="Comfortable Mountain Rooms & Transparent Tariffs."
-        description="Choose between Regular and Deluxe rooms, each with an attached bathroom, Wi-Fi, television, geyser, and on-site parking."
+        description="Choose between Deluxe and Premium rooms, each with an attached bathroom, Wi-Fi, television, geyser, indoor tea/coffee maker, and on-site parking."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Rooms & Pricing" },

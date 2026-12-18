@@ -2,6 +2,7 @@ import { Mail, MessageCircle, Navigation, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-data";
 import { buildDefaultWhatsAppUrl } from "@/lib/whatsapp";
 import { BookingForm } from "./BookingForm";
+import { SocialPlatformIcon } from "./SocialIcons";
 
 export function BookingSection() {
   const defaultWaUrl = buildDefaultWhatsAppUrl();
@@ -143,6 +144,30 @@ export function BookingSection() {
                 />
                 <span>Get Directions</span>
               </a>
+            </div>
+
+            <div className="pt-gutter-sm border-t border-outline-variant/80 flex flex-col gap-2">
+              <span className="font-label text-label-sm text-secondary uppercase">
+                Connect With Us
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {SITE_CONFIG.social.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.ariaLabel}
+                    className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded border border-primary/35 bg-surface-low text-primary font-label text-label-sm shadow-sm transition-all duration-state-change hover:border-primary hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <SocialPlatformIcon
+                      id={item.id}
+                      className="w-4 h-4 shrink-0"
+                    />
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>

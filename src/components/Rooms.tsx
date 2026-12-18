@@ -1,7 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Bath, Car, Clock, Flame, Tv, Wifi } from "lucide-react";
+import {
+  ArrowRight,
+  Bath,
+  Bean,
+  Car,
+  Clock,
+  Coffee,
+  Flame,
+  Leaf,
+  Package,
+  Tv,
+  Wifi,
+} from "lucide-react";
 import type { MouseEvent } from "react";
 import { CONFIRMED_FACILITIES, ROOMS, SITE_CONFIG } from "@/lib/site-data";
 import type { RoomPreference } from "@/lib/whatsapp";
@@ -10,6 +22,10 @@ const FACILITY_ICONS: Record<string, typeof Wifi> = {
   wifi: Wifi,
   tv: Tv,
   geyser: Flame,
+  "tea-coffee-maker": Coffee,
+  "tea-sachets": Leaf,
+  "coffee-sachets": Bean,
+  "sugar-sachets": Package,
   parking: Car,
   bathroom: Bath,
 };
@@ -102,11 +118,11 @@ export function Rooms({
           })}
         </div>
 
-        <div className="hidden lg:flex bg-surface-low border border-outline-variant rounded-md p-gutter-lg flex-wrap items-center justify-between gap-gutter-md">
-          <span className="font-label text-label-lg text-primary">
+        <div className="hidden lg:flex bg-surface-low border border-outline-variant rounded-md p-gutter-lg items-start justify-between gap-gutter-lg">
+          <span className="font-label text-label-lg text-primary shrink-0 pt-0.5">
             Included Facilities:
           </span>
-          <div className="flex flex-wrap items-center gap-gutter-lg">
+          <div className="flex flex-wrap items-center gap-x-gutter-lg gap-y-2.5">
             {CONFIRMED_FACILITIES.map((facility) => {
               const Icon = FACILITY_ICONS[facility.id] ?? Wifi;
               return (
@@ -141,7 +157,7 @@ export function Rooms({
                     height={750}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className={`w-full h-full object-cover ${
-                      room.id === "deluxe" ? "object-[38%_center]" : "object-center"
+                      room.id === "premium" ? "object-[38%_center]" : "object-center"
                     } transition-transform duration-image-reveal ease-image-reveal hover:scale-[1.02]`}
                   />
                 </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MapPin } from "lucide-react";
 import { DESTINATIONS } from "@/lib/site-data";
 
 export function Destinations() {
@@ -21,7 +22,7 @@ export function Destinations() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
           {DESTINATIONS.map((dest) => (
             <article
               key={dest.id}
@@ -32,7 +33,7 @@ export function Destinations() {
                   src={dest.image}
                   alt={dest.imageAlt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className={`object-cover ${
                     dest.id === "asurchula-trek"
                       ? "object-[50%_65%]"
@@ -40,11 +41,11 @@ export function Destinations() {
                         ? "object-[50%_25%]"
                         : dest.id === "chandak"
                           ? "object-[50%_45%]"
-                          : ""
+                          : "object-center"
                   } transition-transform duration-image-reveal ease-image-reveal hover:scale-[1.03]`}
                 />
               </div>
-              <div className="p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-xs lg:gap-gutter-sm">
+              <div className="p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-xs lg:gap-gutter-sm flex-1">
                 <header>
                   <h3 className="font-headline text-headline-sm text-on-surface">
                     {dest.name}
@@ -56,6 +57,15 @@ export function Destinations() {
                 <p className="font-body text-body-sm lg:text-body-md text-on-surface-muted text-pretty">
                   {dest.description}
                 </p>
+                {dest.distanceLabel && (
+                  <p className="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs text-primary tabular-nums">
+                    <MapPin
+                      className="w-3.5 h-3.5 text-secondary shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{dest.distanceLabel}</span>
+                  </p>
+                )}
               </div>
             </article>
           ))}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LEGAL_LINKS, NAV_LINKS, SITE_CONFIG } from "@/lib/site-data";
 import { buildDefaultWhatsAppUrl } from "@/lib/whatsapp";
 import { GoogleIcon } from "./GoogleIcon";
+import { SocialPlatformIcon } from "./SocialIcons";
 
 export function Footer() {
   const defaultWaUrl = buildDefaultWhatsAppUrl();
@@ -32,6 +33,26 @@ export function Footer() {
           <p className="font-body text-body-sm text-on-primary/80">
             {SITE_CONFIG.location.fullAddress}
           </p>
+          <div className="flex flex-col gap-2 pt-1">
+            <span className="font-label text-label-sm text-accent uppercase tracking-wider">
+              Follow Us
+            </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {SITE_CONFIG.social.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.ariaLabel}
+                  title={item.label}
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-on-primary/25 bg-on-primary/5 text-on-primary/85 hover:border-accent hover:bg-accent hover:text-on-accent hover:-translate-y-0.5 transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <SocialPlatformIcon id={item.id} className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Quick Navigation */}

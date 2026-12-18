@@ -6,7 +6,7 @@ import {
 } from "./date-utils";
 import { SITE_CONFIG } from "./site-data";
 
-export type RoomPreference = "Regular Room" | "Deluxe Room";
+export type RoomPreference = "Deluxe Room" | "Premium Room";
 
 export interface BookingEnquiryInput {
   guestName: string;
@@ -32,7 +32,7 @@ export interface ValidationErrors {
   form?: string;
 }
 
-const VALID_ROOMS: readonly RoomPreference[] = ["Regular Room", "Deluxe Room"];
+const VALID_ROOMS: readonly RoomPreference[] = ["Deluxe Room", "Premium Room"];
 
 /**
  * Parses room preference from either URL search (?room=...) or hash (#booking?room=...).
@@ -123,7 +123,7 @@ export function validateBookingEnquiry(
   }
 
   if (!VALID_ROOMS.includes(input.roomPreference)) {
-    errors.roomPreference = "Please select either Regular Room or Deluxe Room.";
+    errors.roomPreference = "Please select either Deluxe Room or Premium Room.";
   }
 
   const guestsNumber = Number.parseInt(input.guestCount, 10);
@@ -158,7 +158,7 @@ export function buildWhatsAppEnquiryMessage(
   const checkOut = formatIsoToIndian(sanitizeText(input.checkOutDate, 20));
   const room = VALID_ROOMS.includes(input.roomPreference)
     ? input.roomPreference
-    : "Regular Room";
+    : "Deluxe Room";
   const guests = String(Math.max(1, Number.parseInt(input.guestCount, 10) || 1));
   const message = sanitizeText(input.additionalMessage, 500) || "None";
 

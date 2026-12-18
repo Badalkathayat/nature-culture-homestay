@@ -11,7 +11,7 @@ import {
 
 const PAGE_TITLE = "Photo Gallery | Homestay, Rooms & Surroundings";
 const PAGE_DESCRIPTION =
-  "Browse authentic photographs of Nature and Culture Homestay, Regular and Deluxe rooms, wooden dining hall interiors, and Madkharayat sunset surroundings in Pithoragarh.";
+  "Browse authentic photographs of Nature and Culture Homestay, Deluxe and Premium rooms, wooden dining hall interiors, and Madkharayat sunset surroundings in Pithoragarh.";
 
 export const metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -45,7 +45,7 @@ export default function GalleryPage() {
       <PageHeader
         eyebrow="Visual Journal"
         title="Inside Nature and Culture Homestay."
-        description="Explore authentic photographs of the homestay exterior, Regular and Deluxe rooms, dining hall interiors, and mountain surroundings."
+        description="Explore authentic photographs of the homestay exterior, Deluxe and Premium rooms, dining hall interiors, and mountain surroundings."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}
       />
       <Gallery />

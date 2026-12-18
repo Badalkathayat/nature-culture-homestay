@@ -65,16 +65,17 @@ export default function TermsAndConditionsPage() {
         </h2>
         <p className="font-body text-body-md text-on-surface-muted leading-relaxed">
           The homestay offers two room categories, each equipped with Wi-Fi,
-          television, a geyser for hot water, on-site parking access, and an
+          television, a geyser for hot water, an indoor tea/coffee maker with
+          tea, coffee, and sugar sachets, on-site parking access, and an
           attached bathroom:
         </p>
         <ul className="list-disc pl-5 font-body text-body-md text-on-surface-muted flex flex-col gap-1.5">
           <li>
-            <strong className="text-on-surface">Regular Room:</strong> ₹1,500
+            <strong className="text-on-surface">Deluxe Room:</strong> ₹2,000
             per day
           </li>
           <li>
-            <strong className="text-on-surface">Deluxe Room:</strong> ₹2,000
+            <strong className="text-on-surface">Premium Room:</strong> ₹3,000
             per day
           </li>
         </ul>

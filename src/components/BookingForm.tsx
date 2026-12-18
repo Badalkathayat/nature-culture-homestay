@@ -24,7 +24,7 @@ export function BookingForm() {
   const [checkInDate, setCheckInDate] = useState("");
   const [checkOutDate, setCheckOutDate] = useState("");
   const [roomPreference, setRoomPreference] =
-    useState<RoomPreference>("Regular Room");
+    useState<RoomPreference>("Deluxe Room");
   const [guestCount, setGuestCount] = useState("2");
   const [additionalMessage, setAdditionalMessage] = useState("");
   const [agreedToPolicies, setAgreedToPolicies] = useState(false);
@@ -53,8 +53,8 @@ export function BookingForm() {
     const onRoomSelected = (event: Event) => {
       const customEvent = event as CustomEvent<RoomPreference>;
       if (
-        customEvent.detail === "Regular Room" ||
-        customEvent.detail === "Deluxe Room"
+        customEvent.detail === "Deluxe Room" ||
+        customEvent.detail === "Premium Room"
       ) {
         setRoomPreference(customEvent.detail);
       }
@@ -324,8 +324,8 @@ export function BookingForm() {
             aria-invalid={Boolean(errors.roomPreference)}
             className="w-full rounded border border-outline-variant bg-surface px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
           >
-            <option value="Regular Room">Regular Room (₹1,500/day)</option>
             <option value="Deluxe Room">Deluxe Room (₹2,000/day)</option>
+            <option value="Premium Room">Premium Room (₹3,000/day)</option>
           </select>
           {errors.roomPreference && (
             <p role="alert" className="font-body text-body-sm text-error">

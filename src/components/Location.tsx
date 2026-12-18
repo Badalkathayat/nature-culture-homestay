@@ -1,4 +1,4 @@
-import { MapPin, Navigation } from "lucide-react";
+import { Car, Clock, MapPin, Navigation, Plane, Route } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-data";
 import { GoogleIcon } from "./GoogleIcon";
 
@@ -43,6 +43,54 @@ export function Location() {
               <p className="font-body text-body-md font-semibold text-on-surface leading-snug text-pretty">
                 {SITE_CONFIG.location.fullAddress}
               </p>
+            </div>
+          </div>
+
+          <div className="rounded-md border border-outline-variant bg-surface-low p-4 sm:p-5 shadow-[0_8px_24px_-12px_rgba(24,61,50,0.12)] flex flex-col gap-3">
+            <div className="flex items-start gap-3.5">
+              <span
+                className="w-10 h-10 rounded-full bg-primary/10 border border-accent/40 text-primary flex items-center justify-center shrink-0 mt-0.5"
+                aria-hidden="true"
+              >
+                <Plane className="w-[18px] h-[18px]" />
+              </span>
+              <div className="flex flex-col gap-1 min-w-0">
+                <h3 className="font-headline text-title-lg text-on-surface leading-snug">
+                  {SITE_CONFIG.location.airportDistance.heading}
+                </h3>
+                <p className="font-body text-body-sm text-on-surface-muted leading-snug text-pretty">
+                  {SITE_CONFIG.location.airportDistance.startingPoint} to{" "}
+                  {SITE_CONFIG.location.airportDistance.destination}
+                </p>
+              </div>
+            </div>
+
+            <p className="font-body text-body-sm text-on-surface-muted leading-relaxed text-pretty">
+              {SITE_CONFIG.location.airportDistance.description}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant font-mono text-xs sm:text-sm text-primary tabular-nums">
+                <Route
+                  className="w-3.5 h-3.5 text-secondary shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{SITE_CONFIG.location.airportDistance.distance}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant font-mono text-xs sm:text-sm text-primary tabular-nums">
+                <Clock
+                  className="w-3.5 h-3.5 text-secondary shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{SITE_CONFIG.location.airportDistance.travelTime}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant font-label text-xs text-on-surface-muted">
+                <Car
+                  className="w-3.5 h-3.5 text-secondary shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{SITE_CONFIG.location.airportDistance.route}</span>
+              </span>
             </div>
           </div>
 

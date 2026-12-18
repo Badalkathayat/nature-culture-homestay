@@ -10,14 +10,14 @@
 - **GPS Coordinates:** 29.6110317, 80.2145067
 - **Phone:** +91 9012321223 / +91 7579292593
 - **Email:** Natureandculture315@gmail.com
-- **Check-in:** After 10:00 AM
-- **Check-out:** Before 12:00 PM
+- **Check-in:** 12:00 PM
+- **Check-out:** 11:00 AM
 
 ## Rooms & Tariffs
 
-- Regular Room: ₹1,500 per day
 - Deluxe Room: ₹2,000 per day
-- Confirmed Facilities: Wi-Fi, Television, Geyser, Parking, Attached Bathroom in Every Room
+- Premium Room: ₹3,000 per day
+- Confirmed Facilities: Wi-Fi, Television, Geyser, Indoor Tea/Coffee Maker, Tea Sachets, Coffee Sachets, Sugar Sachets, Parking, Attached Bathroom in Every Room
 - Booking Model: Direct enquiry via WhatsApp, phone, or email (room capacity, bed configuration, and total room count confirmed on enquiry).
 
 ## Nearby Attractions
@@ -30,7 +30,7 @@
 
 - [Homepage](https://natureandculturehomestay.com/): Complete overview of Nature and Culture Homestay, founder Bhuwan Bhatt, rooms and tariffs, experiences, nearby attractions, gallery, FAQs, location, and WhatsApp booking enquiry.
 - [About Us](https://natureandculturehomestay.com/about): Story of Nature and Culture Homestay in Madkharayat and founder profile for Bhuwan Bhatt.
-- [Rooms & Pricing](https://natureandculturehomestay.com/rooms): Regular Room (₹1,500/day), Deluxe Room (₹2,000/day), confirmed facilities, and check-in/check-out timings.
+- [Rooms & Pricing](https://natureandculturehomestay.com/rooms): Deluxe Room (₹2,000/day), Premium Room (₹3,000/day), confirmed facilities, and check-in/check-out timings.
 - [Experiences](https://natureandculturehomestay.com/experiences): Kumaoni culture, Himalayan mountain surroundings, and peaceful homestay living.
 - [Photo Gallery](https://natureandculturehomestay.com/gallery): Categorized authentic photographs of the homestay, rooms, interiors, and Madkharayat surroundings.
 - [Explore Pithoragarh](https://natureandculturehomestay.com/explore-pithoragarh): Guide to nearby attractions including Asurchula Trek, Chandika Dhura Mandir, and Chandak.

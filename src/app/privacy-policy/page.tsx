@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
           <li>Guest name</li>
           <li>Phone number</li>
           <li>Preferred check-in date and check-out date</li>
-          <li>Room preference (Regular Room or Deluxe Room)</li>
+          <li>Room preference (Deluxe Room or Premium Room)</li>
           <li>Number of guests</li>
           <li>Optional additional message</li>
         </ul>
